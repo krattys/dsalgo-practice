@@ -22,6 +22,21 @@ void setIO(string s) {
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    setIO("cowsignal");
+
+    int m, n, k;
+    cin >> m >> n >> k;
+    vector<string> initSignal(m);
+    for (string &signal: initSignal) cin >> signal;
+
+    for (int i = 0; i < m; i++) {
+        string currRow = "";
+        for (int j = 0; j < n; j++)
+            for (int l = 0; l < k; l++) 
+                currRow += initSignal[i][j];
+
+        for (int j = 0; j < k; j++) cout << currRow << "\n";
+    }
     
     return 0;
 }
